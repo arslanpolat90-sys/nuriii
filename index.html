@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Личный сайт — Игры • История • Советы</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#f6f8ff;
+      --bg2:#e9f7ff;
+      --card-bg: rgba(255,255,255,0.85);
+      --accent:#2b6ef6;
+      --accent-dark:#1f4fd6;
+      --muted:#5b6470;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, #e8f0ff 0%, #fff7fb 50%, #f2fff6 100%);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      color:#111827;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72));
+      border-radius:18px;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap:0;
+      min-height:560px;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      padding:26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.12));
+      border-right: 1px solid rgba(15,23,42,0.03);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      z-index:2;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-dark));
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:700;font-size:20px;
+      box-shadow: 0 6px 18px rgba(43,110,246,0.18);
+    }
+    .title{
+      font-weight:700;font-size:16px;
+    }
+    .subtitle{font-size:12px;color:var(--muted)}
+
+    .lang-switch{
+      margin-top:6px;
+      display:flex;gap:8px;
+    }
+    .lang-switch button{
+      flex:1;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,0.06);
+      background:transparent;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .lang-switch button.active{
+      background:linear-gradient(90deg,var(--accent),var(--accent-dark));
+      color:white;border:none;
+    }
+
+    .nav{
+      display:flex;flex-direction:column;gap:10px;margin-top:6px;
+    }
+    /* ensure buttons are clickable: use pointer-events and proper z-index */
+    .nav button{
+      -webkit-appearance:none;
+      appearance:none;
+      text-align:left;
+      padding:12px 14px;border-radius:10px;border:0;
+      background:transparent;cursor:pointer;font-weight:600;color:#111827;
+      transition:all .12s;
+      pointer-events:auto;
+      z-index:3;
+    }
+    .nav button:hover{transform:translateX(4px)}
+    .nav button.active{
+      background:linear-gradient(90deg, rgba(43,110,246,0.12), rgba(31,79,214,0.06));
+      color:var(--accent-dark);
+    }
+
+    .contacts{
+      margin-top:auto;
+      padding-top:6px;
+      border-top:1px dashed rgba(15,23,42,0.04);
+    }
+    .contact-link{
+      display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;text-decoration:none;color:inherit;
+    }
+    .contact-link .ico{width:34px;height:34px;border-radius:8px;background:rgba(15,23,42,0.06);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .small{font-size:12px;color:var(--muted)}
+
+    /* Content area */
+    .content{
+      padding:28px;
+      position:relative;
+      display:flex;flex-direction:column;
+      gap:14px;
+      overflow:auto;
+      min-height:520px;
+    }
+    .card{
+      background:var(--card-bg);
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.03);
+    }
+    h1,h2{margin:0}
+    h1{font-size:20px}
+    h2{font-size:16px;margin-bottom:8px;color:var(--accent-dark)}
+
+    p{color:#29303b;line-height:1.5;margin:8px 0}
+    .links a{display:inline-block;margin-right:10px;color:var(--accent);text-decoration:none;font-weight:600}
+
+    @media (max-width:880px){
+      .wrap{grid-template-columns:1fr;max-width:760px}
+      .sidebar{flex-direction:row;gap:10px;padding:12px;overflow:auto}
+      .nav{flex-direction:row;gap:6px;flex-wrap:wrap}
+      .content{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-label="Личный сайт">
+    <aside class="sidebar" aria-label="Навигация">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">А</div>
+        <div>
+          <div class="title" id="brand-title">Арс — сайт</div>
+          <div class="subtitle" id="brand-sub">Игры • История • Советы</div>
+        </div>
+      </div>
+
+      <div class="lang-switch" role="tablist" aria-label="Язык">
+        <button id="btn-kz" class="active" role="tab" aria-selected="true" type="button">Қазақша</button>
+        <button id="btn-ru" role="tab" aria-selected="false" type="button">Русский</button>
+      </div>
+
+      <nav class="nav" aria-label="Разделы">
+        <button data-section="games" class="active" type="button">Игры / Ойындар</button>
+        <button data-section="history" type="button">История / Тарих</button>
+        <button data-section="about" type="button">О себе / Өзі жайлы</button>
+        <button data-section="advice" type="button">Совет подросткам / Кеңес</button>
+        <button data-section="words" type="button">Красивые слова / Әдемі сөздер</button>
+        <button data-section="facts" type="button">Красивые факты / Қызықты фактілер</button>
+      </nav>
+
+      <div class="contacts">
+        <div class="small">Контакты / Байланыс</div>
+        <a class="contact-link" href="https://instagram.com/bo1atoov_017" target="_blank" rel="noreferrer">
+          <div class="ico">IG</div>
+          <div>
+            <div style="font-weight:700">bo1atoov_017</div>
+            <div class="small">Instagram</div>
+          </div>
+        </a>
+
+        <a class="contact-link" href="https://wa.me/77718844385" target="_blank" rel="noreferrer">
+          <div class="ico">WA</div>
+          <div>
+            <div style="font-weight:700">+7 771 884 4385</div>
+            <div class="small">WhatsApp</div>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <section class="content" id="content" aria-live="polite">
+      <div class="card" id="section-card">
+        <h1 id="main-title">Игры</h1>
+        <h2 id="main-sub">Подборка интересных бесплатных игр</h2>
+        <div id="main-body">
+          <p>Здесь будет список и описание игр. Нажимай другие кнопки, чтобы увидеть историю, советы и т.д.</p>
+          <ul id="games-list">
+            <li><strong>GTA V</strong> — популярная игра с открытым миром.</li>
+            <li><strong>CS2</strong> (Counter-Strike 2) — шутер командный.</li>
+            <li><strong>Mobile Legends</strong> — мобильная MOBA.</li>
+            <li><strong>Hitman: Absolution</strong> — стэлс-экшен.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // --- Тексты на двух языках с твоими правками ---
+    const texts = {
+      ru: {
+        brandTitle: "Арс — сайт",
+        brandSub: "Игры • История • Советы",
+        sections: {
+          games: {
+            title: "Игры",
+            sub: "Твои любимые игры",
+            body: `
+              <p>Список игр, которые ты указал:</p>
+              <ul>
+                <li><strong>GTA V</strong> — открытый мир, много возможностей.</li>
+                <li><strong>CS2</strong> — командный соревновательный шутер.</li>
+                <li><strong>Mobile Legends</strong> — мобильная MOBA, удобно играть с друзьями.</li>
+                <li><strong>Hitman: Absolution</strong> — стелс и хитрость.</li>
+              </ul>
+              <p class="small">Если хочешь — могу добавить описания, гайды или ссылки на прохождения.</p>
+            `
+          },
+          history: {
+            title: "История про казахов",
+            sub: "Коротко о важном",
+            body: `
+              <p>Казахский народ — тюркский народ с богатой кочевой культурой. Главное:</p>
+              <ul>
+                <li><strong>Формирование:</strong> долгий исторический процесс на территории Центральной Азии.</li>
+                <li><strong>Культура:</strong> ру, дәстүр, ұлттық салт-дәстүрлер — важные элементы.</li>
+                <li><strong>Знаменитые люди:</strong> Абылай хан, Абай Құнанбаев и другие.</li>
+              </ul>
+            `
+          },
+          about: {
+            title: "О себе",
+            sub: "Небольшая биография",
+            body: `
+              <p>Меня зовут Арс. Я люблю человека, имя которого начинается на букву <strong>Н</strong>.</p>
+              <p>Я люблю смотреть фильмы и слушать музыку. Мои любимые треки (конкретно):</p>
+              <ul>
+                <li><a href="#" class="music-link" data-track="suyemin">Сүйемін — Ренат Гайсин</a></li>
+                <li><a href="#" class="music-link" data-track="sagynbai">Сағынбаймын — Асык</a></li>
+                <li><a href="#" class="music-link" data-track="nesine">Nesine Asygady — Izbasar Kenesov</a></li>
+              </ul>
+              <p>Если хочешь, я могу сделать прямые ссылки на конкретные страницы (YouTube/Spotify) — пришли точные ссылки или скажи, где их искать.</p>
+            `
+          },
+          advice: {
+            title: "Совет подросткам",
+            sub: "Полезные рекомендации",
+            body: `
+              <p>Несколько простых советов для подростков:</p>
+              <ul>
+                <li><strong>Учись маленькими шагами:</strong> ставь маленькие цели — так прогресс будет заметнее.</li>
+                <li><strong>Пробуй разное:</strong> дизайн, код, 3D — не бойся тестировать новые вещи.</li>
+                <li><strong>Отдыхай:</strong> важно чередовать работу и отдых, чтобы не выгореть.</li>
+              </ul>
+            `
+          },
+          words: {
+            title: "Красивые слова",
+            sub: "Слова и выражения",
+            body: `
+              <p>Небольшая подборка красивых слов и фраз:</p>
+              <ul>
+                <li>Сияние надежды</li>
+                <li>Тыныштық — спокойствие</li>
+                <li>Верность и честь</li>
+              </ul>
+            `
+          },
+          facts: {
+            title: "Красивые факты",
+            sub: "Интересные и вдохновляющие",
+            body: `
+              <p>Пара вдохновляющих фактов:</p>
+              <ul>
+                <li>Казахстан — одна из крупнейших стран по территории в мире.</li>
+                <li>Инди-разработчики часто создают игры малыми командами, но с большим талантом.</li>
+              </ul>
+            `
+          }
+        },
+        contactsNote: <p class="small">Контакты: Instagram <a href="https://instagram.com/bo1atoov_017" target="_blank" rel="noreferrer">bo1atoov_017</a>, WhatsApp <a href="https://wa.me/77718844385" target="_blank" rel="noreferrer">+7 771 884 4385</a></p>
+      },
+
+      kz: {
+        brandTitle: "Арс — сайт",
+        brandSub: "Ойындар • Тарих • Кеңес",
+        sections: {
+          games: {
+            title: "Ойындар",
+            sub: "Сенің сүйікті ойындарың",
+            body: `
+              <p>Сен көрсеткен ойындар тізімі:</p>
+              <ul>
+                <li><strong>GTA V</strong> — ашық әлемді ойын.</li>
+                <li><strong>CS2</strong> — командалық жарыстық шутер.</li>
+                <li><strong>Mobile Legends</strong> — мобильді MOBA.</li>
+                <li><strong>Hitman: Absolution</strong> — стелс-экшен.</li>
+              </ul>
+            `
+          },
+          history: {
+            title: "Қазақтар туралы тарих",
+            sub: "Қысқаша маңызды мәліметтер",
+            body: `
+              <p>Қазақ халқы — түркі тектес халық, көшпенді мәдениетке бай. Негізгі сәттер:</p>
+              <ul>
+                <li><strong>Тарихы:</strong> Орталық Азиядағы көшпелі тайпалардан шыққан.</li>
+                <li><strong>Мәні:</strong> дәстүр, ру жүйесі, ұлттық салт-дәстүрлер маңызды.</li>
+              </ul>
+            `
+          },
+          about: {
+            title: "Өзің туралы",
+            sub: "Өмірбаян",
+            body: `
+              <p>Менің атым Арс. Мен <strong>Н</strong> әрпінен басталатын адамды жақсы көремін.</p>
+              <p>Мен фильм көруді және музыка тыңдауды жақсы көремін. Мен сүйікті тректерімді төменге жаздым:</p>
+              <ul>
+                <li>Сүйемін — Ренат Гайсин</li>
+                <li>Сағынбаймын — Асык</li>
+                <li>Nesine Asygady — Izbasar Kenesov</li>
+              </ul>
+            `
+          },
+          advice: {
+            title: "Жасөспірімдерге кеңес",
+            sub: "Пайдалы ұсыныстар",
+            body: `
+              <p>Жасөспірімдерге бірнеше кеңес:</p>
+              <ul>
+                <li>Кішкене қадамдармен үйрен</li>
+                <li>Әртүрлі салаларды байқап көр</li>
+                <li>Демалуды ұмытпа</li>
+              </ul>
+            `
+          },
+          words: {
+            title: "Әдемі сөздер",
+            sub: "Сөздер мен тіркестер",
+            body: `
+              <p>Әдемі сөздер тізімі:</p>
+              <ul>
+                <li>Үміт нұры</li>
+                <li>Тыныштық</li>
+                <li>Адалдық пен абырой</li>
+              </ul>
+            `
+          },
+          facts: {
+            title: "Қызықты фактілер",
+            sub: "Шығарымды және шабыттандыратын",
+            body: `
+              <p>Кейбір қызықты фактілер:</p>
+              <ul>
+                <li>Қазақстан үлкен ел және табиғаты бай.</li>
+                <li>Көп инди жасаушылар керемет ойындар жасайды.</li>
+              </ul>
+            `
+          }
+        },
+        contactsNote: <p class="small">Контакттар: Instagram <a href="https://instagram.com/bo1atoov_017" target="_blank" rel="noreferrer">bo1atoov_017</a>, WhatsApp <a href="https://wa.me/77718844385" target="_blank" rel="noreferrer">+7 771 884 4385</a></p>
+      }
+    };
+
+    // --- Исправленная логика: явные type="button", делегирование и безопасный рендер ---
+    let lang = 'ru';
+
+    const btnKz = document.getElementById('btn-kz');
+    const btnRu = document.getElementById('btn-ru');
+    const nav = document.querySelector('.nav');
+    const contentArea = document.getElementById('content');
+    const brandTitle = document.getElementById('brand-title');
+    const brandSub = document.getElementById('brand-sub');
+    const mainTitle = document.getElementById('main-title');
+    const mainSub = document.getElementById('main-sub');
+    const mainBody = document.getElementById('main-body');
+
+    function renderSection(sectionKey){
+      const sec = texts[lang].sections[sectionKey];
+      // безопасный рендер: устанавливаем текстовые поля по частям
+      mainTitle.textContent = sec.title;
+      mainSub.textContent = sec.sub;
+      // вставляем HTML для тела (полезно для списков)
+      mainBody.innerHTML = sec.body + texts[lang].contactsNote;
+      // обновляем активную кнопку визуально
+      document.querySelectorAll('.nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.section === sectionKey);
+      });
+      // Добавляем обработчики для ссылок на музыку (если есть)
+      attachMusicHandlers();
+    }
+
+    function setLanguage(newLang){
+      lang = newLang;
+      if(lang === 'kz'){ btnKz.classList.add('active'); btnRu.classList.remove('active'); }
+      else { btnRu.classList.add('active'); btnKz.classList.remove('active'); }
+      brandTitle.textContent = texts[lang].brandTitle;
+      brandSub.textContent = texts[lang].brandSub;
+      const activeBtn = document.querySelector('.nav button.active') || document.querySelector('.nav button[data-section="games"]');
+      renderSection(activeBtn.dataset.section);
+    }
+
+    // Делегирование кликов в навигации (надёжно работает)
+    nav.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-section]');
+      if(!btn) return;
+      // переключаем классы
+      document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      renderSection(btn.dataset.section);
+    });
+
+    btnKz.addEventListener('click', ()=> setLanguage('kz'));
+    btnRu.addEventListener('click', ()=> setLanguage('ru'));
+
+    // Изначальный рендер
+    renderSection('games');
+
+    // accessibility: keyboard navigation
+    document.addEventListener('keydown', (e)=>{
+      const arr = Array.from(document.querySelectorAll('.nav button'));
+      const idx = arr.findIndex(x => x.classList.contains('active'));
+      if(idx === -1) return;
+      if(e.key === 'ArrowRight'){ arr[(idx+1)%arr.length].click(); }
+      if(e.key === 'ArrowLeft'){ arr[(idx-1+arr.length)%arr.length].click(); }
+    });
+
+    // Простейшая логика для обработки кликов по музыкальным ссылкам (показывает подсказку)
+    function attachMusicHandlers(){
+      document.querySelectorAll('.music-link').forEach(link=>{
+        // убираем старые обработчики
+        link.onclick = (ev) => {
+          ev.preventDefault();
+          const t = link.dataset.track;
+          // Здесь мы просто показываем окно с подсказкой. Если укажешь прямые URL — поставлю их.
+          if(t === 'suyemin'){
+            alert('Ссылка на "Сүйемін — Ренат Гайсин" может быть добавлена по твоему желанию (YouTube/Spotify).');
+          } else if(t === 'sagynbai'){
+            alert('Ссылка на "Сағынбаймын — Асыk" может быть добавлена по твоему желанию.');
+          } else if(t === 'nesine'){
+            alert('Ссылка на "Nesine Asygady — Izbasar Kenesov" может быть добавлена по твоему желанию.');
+          } else {
+            alert('Трек выбран: ' + t);
+          }
+        };
+      });
+    }
+    // Вызов для инициализации (на случай, если уже есть ссылки)
+    attachMusicHandlers();
+  </script>
+</body>
+</html>
